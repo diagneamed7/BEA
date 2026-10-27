@@ -31,7 +31,6 @@ export default function Accueil() {
         </div>
         <div className="veil" aria-hidden="true" />
         <div className="wrap">
-          <Surtitre>Bamba Élégance Africaine</Surtitre>
           <Ornement />
           <h1>
             <span className="ligne"><span>L&apos;élégance africaine</span></span>

@@ -33,6 +33,8 @@
 .opener .btn--plein:hover{background:var(--or-clair);border-color:var(--or-clair);color:var(--marron-fonce)}
 
 @media(max-width:560px){.opener .cta .btn{width:100%}}
+/* Sur mobile, « Voir la collection » passe en premier (demande cliente). */
+@media(max-width:760px){.opener .cta .btn--plein{order:2}}
 
 /* --------------------------------- Valeurs --------------------------------- */
 /* Après les tenues : elles viennent justifier ce que le visiteur vient de voir. */

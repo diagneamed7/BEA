@@ -31,11 +31,7 @@ export default function Header() {
       <div className="wrap">
         <Link className="brand" to="/" onClick={fermer}>
           <Logo largeur={72} />
-          <span className="brand-mots">
-            Bamba Élégance
-            <br />
-            Africaine
-          </span>
+          <span className="brand-mots brand-mots--sigle">BEA</span>
         </Link>
 
         <nav className="nav" aria-label="Navigation principale">
