@@ -1,0 +1,197 @@
+/* =============================================================================
+   Animations BEA — « élégant et discret ».
+   Tout est coupé si le visiteur a demandé moins d'animations (bas du fichier).
+   ============================================================================= */
+
+:root{
+  --doux:cubic-bezier(.2,.6,.2,1);
+  --soie:cubic-bezier(.65,0,.35,1);
+}
+
+/* ------------------------------ Ouverture -------------------------------- */
+/* Photo : lent recul, comme une caméra qui s'éloigne. */
+.opener-media img{animation:recul 9s var(--doux) both}
+@keyframes recul{from{transform:scale(1.12)}to{transform:scale(1)}}
+
+/* Le texte arrive en cascade. */
+.opener .eyebrow,
+.opener .lead,
+.opener .cta{animation:monte .9s var(--doux) both}
+.opener .eyebrow{animation-delay:.2s}
+.opener .lead{animation-delay:1.05s}
+.opener .cta{animation-delay:1.25s}
+@keyframes monte{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Le losange se pose, puis les filets se dessinent depuis le centre. */
+.opener .rule i{animation:pose .6s var(--doux) .35s both}
+.opener .rule::before{transform-origin:right;animation:trace .9s var(--soie) .45s both}
+.opener .rule::after{transform-origin:left;animation:trace .9s var(--soie) .45s both}
+@keyframes pose{from{opacity:0;transform:rotate(45deg) scale(0)}to{opacity:1;transform:rotate(45deg) scale(1)}}
+@keyframes trace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Le titre se révèle ligne par ligne, derrière un cache. */
+.opener h1 .ligne{display:block;overflow:hidden;padding-bottom:.06em}
+.opener h1 .ligne>span{display:inline-block;animation:devoile 1s var(--soie) both}
+.opener h1 .ligne:nth-child(1)>span{animation-delay:.5s}
+.opener h1 .ligne:nth-child(2)>span{animation-delay:.68s}
+@keyframes devoile{from{transform:translateY(105%)}to{transform:none}}
+
+/* « Splendeur » s'allume en or une fois la phrase posée. */
+.opener h1 em{animation:dore 1.4s ease 1.5s both}
+@keyframes dore{from{color:var(--creme)}to{color:var(--or-clair)}}
+
+/* Invitation à descendre : un filet qui coule. */
+.defiler{
+  position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);
+  width:44px;height:56px;display:flex;justify-content:center;
+  animation:monte .9s var(--doux) 1.8s both;
+}
+.defiler span{position:relative;width:1px;height:100%;background:rgba(248,241,228,.28);overflow:hidden}
+.defiler span::after{
+  content:"";position:absolute;left:0;top:0;width:1px;height:40%;background:var(--or-clair);
+  animation:coule 2.2s var(--soie) infinite;
+}
+@keyframes coule{from{transform:translateY(-100%)}to{transform:translateY(260%)}}
+@media(max-height:560px){.defiler{display:none}}
+
+/* ------------------------- Sections et ornements ------------------------- */
+/* Les filets des ornements se dessinent quand la section apparaît. */
+.rv .rule::before,.rv .rule::after{transform:scaleX(0);transition:transform .9s var(--soie) .25s}
+.rv .rule::before{transform-origin:right}
+.rv .rule::after{transform-origin:left}
+.rv.in .rule::before,.rv.in .rule::after{transform:scaleX(1)}
+
+/* Les losanges des valeurs pivotent en arrivant. */
+.promise .cell .mark{transform:rotate(-135deg) scale(.4);opacity:0;transition:transform .9s var(--doux) .15s,opacity .6s ease .15s}
+.promise .cell.in .mark{transform:rotate(45deg) scale(1);opacity:1}
+
+/* Le cadre photo du bloc sur mesure se découvre de bas en haut. */
+.sm-split .frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--soie) .1s}
+.sm-split .rv.in .frame{clip-path:inset(0 0 0 0)}
+.sm-split .frame img{transform:scale(1.1);transition:transform 1.6s var(--doux) .1s}
+.sm-split .rv.in .frame img{transform:none}
+
+/* -------------------------------- Cartes --------------------------------- */
+/* Au survol : la photo zoome (déjà en place), le nom se souligne d'un filet or. */
+.piece h3{
+  background:linear-gradient(var(--or),var(--or)) left bottom/0 1px no-repeat;
+  padding-bottom:3px;transition:background-size .45s var(--soie);
+}
+.piece:hover h3,.piece:focus-visible h3{background-size:100% 1px}
+.piece .ref{transition:color .3s ease,letter-spacing .4s var(--doux)}
+.piece:hover .ref{color:var(--marron-fonce);letter-spacing:.16em}
+
+/* ------------------------------- Boutons --------------------------------- */
+/* Le fond se remplit de gauche à droite au survol. */
+.btn{position:relative;isolation:isolate;overflow:hidden}
+.btn::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--marron-fonce);transform:scaleX(0);transform-origin:right;
+  transition:transform .45s var(--soie);
+}
+.btn:hover::before,.btn:focus-visible::before{transform:scaleX(1);transform-origin:left}
+.btn:hover{background:transparent;color:var(--creme)}
+
+.btn--plein::before{background:var(--or)}
+.btn--plein:hover{background:var(--marron-fonce);border-color:var(--or);color:var(--blanc)}
+
+.opener .btn::before{background:var(--creme)}
+.opener .btn:hover{background:transparent;color:var(--marron-fonce)}
+.opener .btn--plein::before{background:var(--or-clair)}
+.opener .btn--plein:hover{background:var(--creme);border-color:var(--or-clair);color:var(--marron-fonce)}
+
+/* -------------------------------- En-tête -------------------------------- */
+.hdr .wrap{transition:padding .35s var(--doux)}
+.hdr .brand img{transition:width .35s var(--doux)}
+.hdr--compact .wrap{padding-top:6px;padding-bottom:6px}
+.hdr--compact .brand img{width:58px !important}
+.hdr{transition:border-color .35s ease}
+.hdr--compact{border-bottom-color:var(--ligne-forte)}
+
+/* Liens du menu : le filet or glisse depuis la gauche. */
+.nav a{border-bottom:0;background:linear-gradient(var(--or),var(--or)) left bottom/0 1px no-repeat;transition:background-size .4s var(--soie)}
+.nav a:hover,.nav a.on{background-size:100% 1px}
+
+/* Tiroir mobile : les liens glissent l'un après l'autre. */
+.drawer.open a{animation:glisse .45s var(--doux) both}
+.drawer.open a:nth-child(2){animation-delay:.05s}
+.drawer.open a:nth-child(3){animation-delay:.1s}
+.drawer.open a:nth-child(4){animation-delay:.15s}
+@keyframes glisse{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* ------------------------- Changement de page ---------------------------- */
+#root>main{animation:entree .55s var(--doux) both}
+@keyframes entree{from{opacity:0}to{opacity:1}}
+
+/* Aperçu du message de commande : il « respire » quand il change. */
+.apercu .message{transition:background-color .4s ease}
+
+
+/* ------------------------------ Fiche pièce ------------------------------ */
+/* La photo se découvre de bas en haut, puis les infos arrivent en cascade. */
+.detail .gal .frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--soie)}
+.detail .gal.in .frame{clip-path:inset(0 0 0 0)}
+.detail .gal .frame img{transform:scale(1.1);transition:transform 1.5s var(--doux)}
+.detail .gal.in .frame img{transform:none}
+.detail .info.in>*{animation:monte .8s var(--doux) both}
+.detail .info.in>:nth-child(1){animation-delay:.25s}
+.detail .info.in>:nth-child(2){animation-delay:.35s}
+.detail .info.in>:nth-child(3){animation-delay:.45s}
+.detail .info.in>:nth-child(4){animation-delay:.55s}
+.detail .info.in>:nth-child(5){animation-delay:.65s}
+.detail .info.in>:nth-child(6){animation-delay:.75s}
+/* Les lignes Matière / Délai se tracent. */
+.detail .spec{border-top-color:transparent;position:relative}
+.detail .spec::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--ligne-forte);transform:scaleX(0);transform-origin:left;transition:transform 1s var(--soie) .6s}
+.detail .info.in .spec::before{transform:scaleX(1)}
+
+/* ---------------------------- Page Commander ----------------------------- */
+/* Les champs arrivent l'un après l'autre, l'aperçu glisse depuis la droite. */
+.commande .rv.in .form>*{animation:monte .7s var(--doux) both}
+.commande .rv.in .form>:nth-child(1){animation-delay:.15s}
+.commande .rv.in .form>:nth-child(2){animation-delay:.22s}
+.commande .rv.in .form>:nth-child(3){animation-delay:.29s}
+.commande .rv.in .form>:nth-child(4){animation-delay:.36s}
+.commande .rv.in .form>:nth-child(5){animation-delay:.43s}
+.commande .rv.in .form>:nth-child(6){animation-delay:.5s}
+.commande .rv.in .form>:nth-child(7){animation-delay:.57s}
+.commande .apercu.rv{transform:translateX(24px)}
+.commande .apercu.rv.in{transform:none}
+.apercu li{opacity:0;transform:translateX(-10px);transition:opacity .5s ease,transform .5s var(--doux)}
+.apercu.in li{opacity:1;transform:none}
+.apercu.in li:nth-child(1){transition-delay:.5s}
+.apercu.in li:nth-child(2){transition-delay:.62s}
+.apercu.in li:nth-child(3){transition-delay:.74s}
+/* Le champ actif s'encadre d'or en douceur. */
+.field input,.field select,.field textarea{transition:border-color .3s ease,background-color .3s ease}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:var(--or)}
+
+/* ------------------------------- Collection ------------------------------ */
+.chip{position:relative;isolation:isolate;overflow:hidden}
+.chip::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--blanc);transform:scaleY(0);transform-origin:bottom;transition:transform .35s var(--soie)}
+.chip:hover::before{transform:scaleY(1)}
+.chip.on::before{background:var(--marron-fonce);transform:scaleY(1)}
+.chip:hover{background:transparent}
+
+/* ------------------------------ Pied de page ----------------------------- */
+.ft .cols>*{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s var(--doux)}
+.ft.in .cols>*{opacity:1;transform:none}
+.ft.in .cols>:nth-child(2){transition-delay:.1s}
+.ft.in .cols>:nth-child(3){transition-delay:.2s}
+
+/* -------------------- Moins d'animations demandées ----------------------- */
+@media(prefers-reduced-motion:reduce){
+  .opener-media img,.opener .eyebrow,.opener .lead,.opener .cta,.opener .rule i,
+  .opener .rule::before,.opener .rule::after,.opener h1 .ligne>span,.opener h1 em,
+  .defiler,.defiler span::after,.drawer.open a,#root>main{animation:none}
+  .rv .rule::before,.rv .rule::after,.promise .cell .mark,.sm-split .frame,.sm-split .frame img{
+    transition:none;transform:none;opacity:1;clip-path:none;
+  }
+  .promise .cell .mark{transform:rotate(45deg)}
+  .btn::before,.piece h3,.nav a,.hdr .wrap,.hdr .brand img,.chip::before,.detail .spec::before{transition:none}
+  .detail .gal .frame,.detail .gal .frame img,.commande .apercu.rv,.apercu li,.ft .cols>*{
+    transition:none;transform:none;clip-path:none;opacity:1;
+  }
+  .detail .spec::before{transform:scaleX(1)}
+  .detail .info.in>*,.commande .rv.in .form>*{animation:none}
+}

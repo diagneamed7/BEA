@@ -33,8 +33,12 @@ export default function useApparition(dependances = []) {
       { threshold: 0.1, rootMargin: '0px 0px -6% 0px' }
     );
 
-    elements.forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i, 3) * 70}ms`;
+    // Décalage en cascade entre frères (les cartes d'une même rangée arrivent
+    // l'une après l'autre), plafonné pour ne jamais faire attendre.
+    elements.forEach((el) => {
+      const freres = Array.from(el.parentElement ? el.parentElement.children : []).filter((f) => f.classList.contains('rv'));
+      const rang = Math.max(0, freres.indexOf(el));
+      el.style.transitionDelay = `${(rang % 4) * 90}ms`;
       observateur.observe(el);
     });
 

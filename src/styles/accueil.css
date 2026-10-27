@@ -6,8 +6,9 @@
   display:flex;align-items:center;overflow:hidden;
   background:var(--marron-fonce);
 }
-.opener>img{
-  position:absolute;inset:0;width:100%;height:100%;
+.opener-media{position:absolute;inset:-6% 0 0 0;will-change:transform}
+.opener-media img{
+  width:100%;height:100%;
   object-fit:cover;object-position:center 24%;
 }
 .opener .veil{
@@ -17,7 +18,6 @@
 .opener .wrap{
   position:relative;text-align:center;width:100%;
   padding-top:clamp(56px,8vw,96px);padding-bottom:clamp(56px,8vw,96px);
-  animation:opener-in .9s cubic-bezier(.2,.6,.2,1) both;
 }
 .opener .eyebrow{color:var(--sable)}
 .opener .rule{justify-content:center}
@@ -32,9 +32,7 @@
 .opener .btn--plein{background:var(--creme);color:var(--marron-fonce)}
 .opener .btn--plein:hover{background:var(--or-clair);border-color:var(--or-clair);color:var(--marron-fonce)}
 
-@keyframes opener-in{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(max-width:560px){.opener .cta .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){.opener .wrap{animation:none}}
 
 /* --------------------------------- Valeurs --------------------------------- */
 /* Après les tenues : elles viennent justifier ce que le visiteur vient de voir. */

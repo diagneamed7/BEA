@@ -11,13 +11,23 @@ export default function Header() {
   const [ouvert, setOuvert] = useState(false);
   const { pathname } = useLocation();
 
+  const [compact, setCompact] = useState(false);
+
   // Le tiroir se referme à chaque changement de route.
   useEffect(() => setOuvert(false), [pathname]);
+
+  // L'en-tête s'affine dès qu'on commence à descendre.
+  useEffect(() => {
+    const maj = () => setCompact(window.scrollY > 40);
+    maj();
+    window.addEventListener('scroll', maj, { passive: true });
+    return () => window.removeEventListener('scroll', maj);
+  }, []);
 
   const fermer = () => setOuvert(false);
 
   return (
-    <header className="hdr">
+    <header className={`hdr${compact ? ' hdr--compact' : ''}`}>
       <div className="wrap">
         <Link className="brand" to="/" onClick={fermer}>
           <Logo largeur={72} />
