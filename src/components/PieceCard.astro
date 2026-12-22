@@ -1,0 +1,45 @@
+---
+import Prix from './Prix.astro';
+import { LIBELLES_DISPONIBILITE } from '../lib/promo';
+import type { Piece } from '../lib/types';
+
+interface Props {
+  piece: Piece;
+}
+const { piece } = Astro.props;
+---
+
+<article
+  class="group reveal overflow-hidden rounded-2xl border border-ivoire/10 bg-charbon"
+  data-categorie={piece.categorie}
+>
+  <a href={`/piece/${piece.slug}`} class="block">
+    <div class="relative aspect-[3/4] overflow-hidden">
+      <img
+        src={piece.image}
+        alt={piece.imageAlt}
+        loading="lazy"
+        class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+        onerror={`this.onerror=null;this.src='${piece.imageFallback}'`}
+      />
+      <div class="absolute left-3 top-3 flex flex-col gap-2">
+        {piece.nouveaute && (
+          <span class="rounded-full bg-ivoire px-3 py-1 text-xs font-bold uppercase tracking-wider text-noir">
+            Nouveau
+          </span>
+        )}
+        {piece.disponibilite === 'rupture' && (
+          <span class="rounded-full bg-noir/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ivoire">
+            Rupture de stock
+          </span>
+        )}
+      </div>
+    </div>
+    <div class="space-y-2 p-5">
+      <p class="text-xs uppercase tracking-[0.2em] text-or">{piece.ref} · {piece.categorie}</p>
+      <h3 class="font-display text-xl text-ivoire">{piece.nom}</h3>
+      <Prix piece={piece} />
+      <p class="text-sm text-sable/80">{LIBELLES_DISPONIBILITE[piece.disponibilite]}</p>
+    </div>
+  </a>
+</article>

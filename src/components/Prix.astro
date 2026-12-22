@@ -1,0 +1,48 @@
+---
+import { formaterPrix } from '../config/site';
+import { aUnePromo, pourcentagePromo, promoActive } from '../lib/promo';
+import type { Piece } from '../lib/types';
+
+interface Props {
+  piece: Piece;
+  grand?: boolean;
+}
+const { piece, grand = false } = Astro.props;
+const promo = aUnePromo(piece);
+const active = promoActive(piece);
+const pourcentage = pourcentagePromo(piece);
+const taille = grand ? 'text-2xl' : 'text-base';
+---
+
+{
+  piece.prix === null ? (
+    <p class={`${taille} font-medium text-sable`}>Prix sur demande</p>
+  ) : (
+    <p
+      class="flex flex-wrap items-baseline gap-x-3 gap-y-1"
+      data-promo-root={promo ? '' : undefined}
+      data-promo-debut={piece.promoDebut ?? undefined}
+      data-promo-fin={piece.promoFin ?? undefined}
+    >
+      <span
+        data-prix-normal
+        class={`${taille} font-semibold ${active ? 'text-ivoire/50 line-through decoration-or' : 'text-ivoire'}`}
+      >
+        {formaterPrix(piece.prix)}
+      </span>
+      {promo && (
+        <>
+          <span data-prix-promo class={`${taille} font-bold text-or-clair ${active ? '' : 'hidden'}`}>
+            {formaterPrix(piece.prixPromo)}
+          </span>
+          <span
+            data-badge-promo
+            class={`rounded-full bg-or px-2.5 py-0.5 text-xs font-bold text-noir ${active ? '' : 'hidden'}`}
+          >
+            -{pourcentage} %
+          </span>
+        </>
+      )}
+    </p>
+  )
+}

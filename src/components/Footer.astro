@@ -1,0 +1,55 @@
+---
+import { site, lienWhatsApp } from '../config/site';
+const annee = new Date().getFullYear();
+---
+
+<footer class="border-t border-ivoire/10 bg-charbon">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-3">
+    <div>
+      <p class="font-display text-3xl tracking-[0.25em]">{site.nom}<span class="text-or">.</span></p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed text-sable">
+        {site.sloganLong}. Des pièces coupées, brodées et assemblées à la main, à vos mesures.
+      </p>
+    </div>
+    <nav aria-label="Pied de page">
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-or">Le site</p>
+      <ul class="mt-4 space-y-2 text-sm text-ivoire/80">
+        <li><a class="hover:text-or-clair" href="/collection">Collection</a></li>
+        <li><a class="hover:text-or-clair" href="/sur-mesure">Sur mesure</a></li>
+        <li><a class="hover:text-or-clair" href="/la-maison">La Maison</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.25em] text-or">Contact & commande</p>
+      <ul class="mt-4 space-y-2 text-sm text-ivoire/80">
+        <li>
+          WhatsApp :{' '}
+          <a class="text-or-clair hover:underline" href={lienWhatsApp('Bonjour BEA, je souhaite des informations sur vos pièces.')} target="_blank" rel="noopener noreferrer">
+            {site.whatsappAffichage}
+          </a>
+        </li>
+        <li>
+          Instagram :{' '}
+          <a class="text-or-clair hover:underline" href={site.instagram} target="_blank" rel="noopener noreferrer">
+            {site.instagramPseudo}
+          </a>
+        </li>
+        <li>
+          <a class="text-or-clair hover:underline" href={site.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+          {' · '}
+          <a class="text-or-clair hover:underline" href={site.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
+        </li>
+        {site.interviewYoutube && (
+          <li>
+            <a class="text-or-clair hover:underline" href={site.interviewYoutube} target="_blank" rel="noopener noreferrer">
+              L'interview de la maison
+            </a>
+          </li>
+        )}
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-ivoire/10 py-5 text-center text-xs text-sable/70">
+    © {annee} {site.nomComplet}. Tous droits réservés.
+  </div>
+</footer>
