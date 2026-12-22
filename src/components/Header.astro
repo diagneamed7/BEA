@@ -13,9 +13,8 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 <header class="sticky top-0 z-40 border-b border-ligne bg-blanc">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-    <a href="/" class="flex items-center gap-3 font-display text-xl font-semibold tracking-[0.24em] text-marron-fonce" aria-label={`${site.nomComplet}, accueil`}>
+    <a href="/" class="block" aria-label={`${site.nomComplet}, accueil`}>
       <img src={site.logo} alt="" width="72" height="46" class="h-auto w-[72px]" />
-      {site.nom}
     </a>
     <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
       {
