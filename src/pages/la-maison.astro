@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../config/site';
+
+const valeurs = [
+  { titre: 'Authenticité', texte: "Des tissus et des gestes d'ici, hérités et transmis." },
+  { titre: 'Élégance', texte: "Le soin du détail, du col à l'ourlet, sur chaque pièce." },
+  { titre: 'Excellence', texte: 'Des pièces faites pour durer, confectionnées à la main.' },
+];
+---
+
+<BaseLayout
+  title="La Maison"
+  description="BEA, Bamba Élégance Africaine : tradition revisited, modern attitude. Une maison de mode sénégalaise, du Sénégal vers le monde."
+>
+  <section class="mx-auto max-w-6xl px-5 pb-20 pt-16">
+    <p class="text-xs font-bold uppercase tracking-[0.35em] text-or">La Maison</p>
+    <h1 class="mt-3 max-w-3xl font-display text-5xl md:text-6xl">
+      Tradition revisited, <em class="text-or-clair">modern attitude</em>
+    </h1>
+    <div class="mt-8 grid gap-10 md:grid-cols-2">
+      <p class="leading-relaxed text-ivoire/85">
+        BEA — Bamba Élégance Africaine — est une maison de mode sénégalaise. Elle revisite la
+        tradition africaine avec une attitude moderne : boubous, kaftans, ensembles et kimonos
+        coupés, brodés et assemblés à la main, à vos mesures.
+      </p>
+      <p class="leading-relaxed text-sable">
+        From Senegal to the world : la maison habille ses clientes et clients au Sénégal et dans
+        la diaspora, pour le quotidien comme pour les grandes occasions. Retrouvez ses dernières
+        créations sur Instagram{site.interviewYoutube && ", et découvrez son histoire dans l'interview de la maison"}.
+      </p>
+    </div>
+
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
+      {
+        valeurs.map((valeur) => (
+          <div class="reveal rounded-2xl border border-ivoire/10 bg-charbon p-7">
+            <h2 class="font-display text-3xl text-or-clair">{valeur.titre}</h2>
+            <p class="mt-3 leading-relaxed text-sable">{valeur.texte}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="mt-14 flex flex-wrap gap-4">
+      <a
+        href={site.instagram}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center justify-center rounded-full bg-ivoire px-6 py-3 text-sm font-semibold tracking-wide text-noir transition hover:bg-or-clair"
+      >
+        Suivre {site.instagramPseudo}
+      </a>
+      {site.interviewYoutube && (
+        <a
+          href={site.interviewYoutube}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center rounded-full border border-or/70 px-6 py-3 text-sm font-semibold tracking-wide text-or-clair transition hover:bg-or hover:text-noir"
+        >
+          Voir l'interview
+        </a>
+      )}
+      <WhatsAppButton message="Bonjour BEA, je souhaite des informations sur la maison et ses pièces." variant="contour" />
+    </div>
+  </section>
+</BaseLayout>

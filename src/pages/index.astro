@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import PieceCard from '../components/PieceCard.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { site } from '../config/site';
+import { getPieces } from '../lib/pieces';
+
+const pieces = await getPieces();
+const misesEnAvant = pieces.filter((p) => p.misEnAvant);
+const piecesDuMoment = (misesEnAvant.length ? misesEnAvant : pieces).slice(0, 3);
+
+const valeurs = [
+  { titre: 'Authenticité', texte: "Des tissus et des gestes d'ici." },
+  { titre: 'Élégance', texte: "Le soin du détail, du col à l'ourlet." },
+  { titre: 'Excellence', texte: 'Des pièces faites pour durer.' },
+];
+---
+
+<BaseLayout>
+  <Hero />
+
+  <div class="overflow-hidden border-y border-or/30 bg-charbon py-3" aria-hidden="true">
+    <div class="bandeau-defilant flex w-max gap-10 whitespace-nowrap font-display text-sm uppercase tracking-[0.3em] text-sable">
+      {Array.from({ length: 2 }).map(() => (
+        <span class="flex gap-10">
+          <span>Tradition revisited</span><span class="text-or">✦</span>
+          <span>Modern attitude</span><span class="text-or">✦</span>
+          <span>From Senegal to the world</span><span class="text-or">✦</span>
+          <span>Confectionné à la main</span><span class="text-or">✦</span>
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <section class="mx-auto max-w-6xl px-5 py-20">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.35em] text-or">La collection</p>
+        <h2 class="mt-3 font-display text-4xl md:text-5xl">Les pièces du moment</h2>
+      </div>
+      <a href="/collection" class="text-sm font-semibold text-or-clair hover:underline">
+        Toute la collection →
+      </a>
+    </div>
+    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {piecesDuMoment.map((piece) => <PieceCard piece={piece} />)}
+    </div>
+  </section>
+
+  <section class="border-y border-ivoire/10 bg-charbon">
+    <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-3">
+      {
+        valeurs.map((valeur) => (
+          <div class="reveal">
+            <p class="font-display text-3xl text-or-clair">{valeur.titre}</p>
+            <p class="mt-3 leading-relaxed text-sable">{valeur.texte}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2">
+    <div class="reveal overflow-hidden rounded-2xl border border-ivoire/10">
+      <img
+        src={site.imageSurMesure}
+        alt="Pièce BEA confectionnée à la main"
+        loading="lazy"
+        class="aspect-[4/5] w-full object-cover"
+        onerror={`this.onerror=null;this.src='${site.imageSurMesureFallback}'`}
+      />
+    </div>
+    <div class="reveal">
+      <p class="text-xs font-bold uppercase tracking-[0.35em] text-or">Sur mesure</p>
+      <h2 class="mt-3 font-display text-4xl md:text-5xl">Une pièce pensée pour vous</h2>
+      <p class="mt-5 leading-relaxed text-sable">
+        Choisissez un modèle ou décrivez votre idée : nous la confectionnons à vos mesures,
+        coupée, brodée et assemblée à la main.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-4">
+        <a
+          href="/sur-mesure"
+          class="inline-flex items-center justify-center rounded-full bg-ivoire px-6 py-3 text-sm font-semibold tracking-wide text-noir transition hover:bg-or-clair"
+        >
+          Comment ça marche
+        </a>
+        <WhatsAppButton
+          message="Bonjour BEA, je souhaite une pièce sur mesure."
+          label="Demander sur WhatsApp"
+          variant="contour"
+        />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

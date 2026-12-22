@@ -1,0 +1,106 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { getParametresSite } from '../lib/pieces';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Image de partage (Open Graph), chemin ou URL absolue. */
+  image?: string;
+}
+const {
+  title = site.nomComplet,
+  description = site.description,
+  image = site.imageHero,
+} = Astro.props;
+
+const titreComplet = title === site.nomComplet ? title : `${title} — ${site.nomComplet}`;
+const urlCanonique = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const urlImage = Astro.site && image.startsWith('/') ? new URL(image, Astro.site).href : image;
+
+const parametres = await getParametresSite();
+const bandeau = parametres.bandeauPromo;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {urlCanonique && <link rel="canonical" href={urlCanonique} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.nomComplet} />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={urlImage} />
+    {urlCanonique && <meta property="og:url" content={urlCanonique} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    {
+      bandeau.actif && bandeau.texte && (
+        <div class="bg-or text-center text-sm font-bold text-noir">
+          {bandeau.lien ? (
+            <a href={bandeau.lien} class="block px-4 py-2 hover:underline">
+              {bandeau.texte}
+            </a>
+          ) : (
+            <p class="px-4 py-2">{bandeau.texte}</p>
+          )}
+        </div>
+      )
+    }
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Revérifie les promos côté navigateur : une promo expirée (ou pas encore
+      // commencée) ne s'affiche pas, même si le site n'a pas été reconstruit.
+      const maintenant = new Date();
+      document.querySelectorAll('[data-promo-root]').forEach((racine) => {
+        const debut = racine.getAttribute('data-promo-debut');
+        const fin = racine.getAttribute('data-promo-fin');
+        const active =
+          (!debut || maintenant >= new Date(debut)) && (!fin || maintenant <= new Date(fin));
+        const prixNormal = racine.querySelector('[data-prix-normal]');
+        const prixPromo = racine.querySelector('[data-prix-promo]');
+        const badge = racine.querySelector('[data-badge-promo]');
+        prixPromo?.classList.toggle('hidden', !active);
+        badge?.classList.toggle('hidden', !active);
+        prixNormal?.classList.toggle('line-through', active);
+        prixNormal?.classList.toggle('decoration-or', active);
+        prixNormal?.classList.toggle('text-ivoire/50', active);
+        prixNormal?.classList.toggle('text-ivoire', !active);
+      });
+
+      // Apparition douce des éléments .reveal au scroll.
+      const observateur = new IntersectionObserver(
+        (entrees) => {
+          entrees.forEach((entree) => {
+            if (entree.isIntersecting) {
+              entree.target.classList.add('visible');
+              observateur.unobserve(entree.target);
+            }
+          });
+        },
+        { threshold: 0.12 },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observateur.observe(el));
+    </script>
+  </body>
+</html>
