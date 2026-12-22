@@ -29,7 +29,7 @@ fait exprès pour présenter le site à BÉA avant même de créer le compte San
 ## Copier les photos depuis l'ancien projet
 
 Le squelette attend les photos de l'ancien site dans `public/images/`, avec
-exactement ces noms. Tant qu'une photo n'est pas copiée, un placeholder noir/or
+exactement ces noms. Tant qu'une photo n'est pas copiée, un placeholder clair
 élégant s'affiche à la place (aucune image cassée).
 
 | Fichier à copier | Où le mettre |
@@ -190,10 +190,32 @@ bea-astro/
     └── pages/                # index, collection, piece/[slug], sur-mesure, la-maison, 404
 ```
 
+## Palette (direction claire « marron doré », définie par BÉA)
+
+Déclarée une seule fois, dans `src/styles/global.css` (`@theme`).
+
+| Token | Couleur | Rôle |
+|---|---|---|
+| `blanc` | `#FFFFFF` | en-tête, cartes, champs, texte des boutons pleins |
+| `creme` | `#F8F1E4` | fond du site |
+| `sable` | `#EAD7B0` | pied de page, bandes |
+| `or` | `#9A6B27` | or caramel du logo : détails, filets, losanges |
+| `or-clair` | `#D9B46A` | **uniquement** sur la photo d'ouverture (`Hero.astro`) |
+| `or-texte` | `#7C5418` | petits libellés dorés |
+| `marron` | `#6B4423` | certains titres |
+| `marron-fonce` | `#34210F` | titres, texte principal, boutons pleins |
+| `texte` | `#5A4632` | texte secondaire |
+| `ligne` | `#E3CFA6` | filets fins |
+| `ligne-forte` | `#C9AE7C` | bordures de champs, séparateurs |
+
+- Ne jamais revenir à un design sombre. Seul voile sombre autorisé : le dégradé
+  `marron-fonce` sur la photo d'ouverture, pour la lisibilité.
+- Sur cette photo, les boutons sont crème (un bouton marron foncé y serait invisible).
+
 ## Règles du projet
 
 - **Aucun prix inventé.** Prix inconnu = `null` = « Prix sur demande ».
 - Commande uniquement via WhatsApp, message pré-rempli avec nom + référence.
-- Site en français, mobile d'abord, design noir / or / ivoire éditorial.
+- Site en français, mobile d'abord, design clair « marron doré » éditorial.
 - BÉA doit pouvoir tout gérer (produits, promos, bandeau) sans code :
   toute nouvelle fonctionnalité de contenu passe par Sanity.

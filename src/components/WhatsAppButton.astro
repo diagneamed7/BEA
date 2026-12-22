@@ -4,14 +4,16 @@ import { lienWhatsApp } from '../config/site';
 interface Props {
   message: string;
   label?: string;
-  variant?: 'plein' | 'contour';
+  /** « photo » : réservé à la photo d'ouverture. */
+  variant?: 'plein' | 'contour' | 'photo';
   class?: string;
 }
 const { message, label = 'Commander sur WhatsApp', variant = 'plein', class: className = '' } = Astro.props;
-const styles =
-  variant === 'plein'
-    ? 'bg-or text-noir hover:bg-or-clair'
-    : 'border border-or/70 text-or-clair hover:bg-or hover:text-noir';
+const styles = {
+  plein: 'bg-marron-fonce text-blanc hover:bg-marron',
+  contour: 'border border-marron-fonce text-marron-fonce hover:bg-marron-fonce hover:text-blanc',
+  photo: 'border border-creme text-creme hover:bg-creme hover:text-marron-fonce',
+}[variant];
 ---
 
 <a

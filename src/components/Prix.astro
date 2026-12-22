@@ -16,7 +16,7 @@ const taille = grand ? 'text-2xl' : 'text-base';
 
 {
   piece.prix === null ? (
-    <p class={`${taille} font-medium text-sable`}>Prix sur demande</p>
+    <p class={`${taille} font-medium text-texte`}>Prix sur demande</p>
   ) : (
     <p
       class="flex flex-wrap items-baseline gap-x-3 gap-y-1"
@@ -26,18 +26,18 @@ const taille = grand ? 'text-2xl' : 'text-base';
     >
       <span
         data-prix-normal
-        class={`${taille} font-semibold ${active ? 'text-ivoire/50 line-through decoration-or' : 'text-ivoire'}`}
+        class={`${taille} font-semibold ${active ? 'text-texte line-through decoration-or' : 'text-marron-fonce'}`}
       >
         {formaterPrix(piece.prix)}
       </span>
       {promo && (
         <>
-          <span data-prix-promo class={`${taille} font-bold text-or-clair ${active ? '' : 'hidden'}`}>
+          <span data-prix-promo class={`${taille} font-bold text-or-texte ${active ? '' : 'hidden'}`}>
             {formaterPrix(piece.prixPromo)}
           </span>
           <span
             data-badge-promo
-            class={`rounded-full bg-or px-2.5 py-0.5 text-xs font-bold text-noir ${active ? '' : 'hidden'}`}
+            class={`rounded-full bg-or px-2.5 py-0.5 text-xs font-bold text-blanc ${active ? '' : 'hidden'}`}
           >
             -{pourcentage} %
           </span>

@@ -11,6 +11,7 @@ dist/
 
 # Fichiers de travail locaux (dépôt public)
 CLAUDE.md
+PROMPT-CLAUDE-CODE.md
 CLAUDE.ancien-site.md
 MISSION.md
 .claude/

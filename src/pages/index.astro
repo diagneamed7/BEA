@@ -20,8 +20,8 @@ const valeurs = [
 <BaseLayout>
   <Hero />
 
-  <div class="overflow-hidden border-y border-or/30 bg-charbon py-3" aria-hidden="true">
-    <div class="bandeau-defilant flex w-max gap-10 whitespace-nowrap font-display text-sm uppercase tracking-[0.3em] text-sable">
+  <div class="overflow-hidden border-y border-ligne-forte bg-sable py-3" aria-hidden="true">
+    <div class="bandeau-defilant flex w-max gap-10 whitespace-nowrap font-display text-sm uppercase tracking-[0.3em] text-marron-fonce">
       {Array.from({ length: 2 }).map(() => (
         <span class="flex gap-10">
           <span>Tradition revisited</span><span class="text-or">✦</span>
@@ -36,10 +36,10 @@ const valeurs = [
   <section class="mx-auto max-w-6xl px-5 py-20">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p class="text-xs font-bold uppercase tracking-[0.35em] text-or">La collection</p>
+        <p class="text-xs font-bold uppercase tracking-[0.35em] text-or-texte">La collection</p>
         <h2 class="mt-3 font-display text-4xl md:text-5xl">Les pièces du moment</h2>
       </div>
-      <a href="/collection" class="text-sm font-semibold text-or-clair hover:underline">
+      <a href="/collection" class="text-sm font-semibold text-or-texte hover:underline">
         Toute la collection →
       </a>
     </div>
@@ -48,13 +48,13 @@ const valeurs = [
     </div>
   </section>
 
-  <section class="border-y border-ivoire/10 bg-charbon">
+  <section class="border-y border-ligne bg-blanc">
     <div class="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-3">
       {
         valeurs.map((valeur) => (
           <div class="reveal">
-            <p class="font-display text-3xl text-or-clair">{valeur.titre}</p>
-            <p class="mt-3 leading-relaxed text-sable">{valeur.texte}</p>
+            <p class="font-display text-3xl text-marron">{valeur.titre}</p>
+            <p class="mt-3 leading-relaxed text-texte">{valeur.texte}</p>
           </div>
         ))
       }
@@ -62,7 +62,7 @@ const valeurs = [
   </section>
 
   <section class="mx-auto grid max-w-6xl items-center gap-12 px-5 py-20 md:grid-cols-2">
-    <div class="reveal overflow-hidden rounded-2xl border border-ivoire/10">
+    <div class="reveal overflow-hidden rounded-2xl border border-ligne">
       <img
         src={site.imageSurMesure}
         alt="Pièce BEA confectionnée à la main"
@@ -72,16 +72,16 @@ const valeurs = [
       />
     </div>
     <div class="reveal">
-      <p class="text-xs font-bold uppercase tracking-[0.35em] text-or">Sur mesure</p>
+      <p class="text-xs font-bold uppercase tracking-[0.35em] text-or-texte">Sur mesure</p>
       <h2 class="mt-3 font-display text-4xl md:text-5xl">Une pièce pensée pour vous</h2>
-      <p class="mt-5 leading-relaxed text-sable">
+      <p class="mt-5 leading-relaxed text-texte">
         Choisissez un modèle ou décrivez votre idée : nous la confectionnons à vos mesures,
         coupée, brodée et assemblée à la main.
       </p>
       <div class="mt-8 flex flex-wrap gap-4">
         <a
           href="/sur-mesure"
-          class="inline-flex items-center justify-center rounded-full bg-ivoire px-6 py-3 text-sm font-semibold tracking-wide text-noir transition hover:bg-or-clair"
+          class="inline-flex items-center justify-center rounded-full bg-marron-fonce px-6 py-3 text-sm font-semibold tracking-wide text-blanc transition hover:bg-marron"
         >
           Comment ça marche
         </a>

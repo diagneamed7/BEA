@@ -11,9 +11,9 @@ const liens = [
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="sticky top-0 z-40 border-b border-ivoire/10 bg-noir/85 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-ligne bg-blanc">
   <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-    <a href="/" class="font-display text-2xl font-semibold tracking-[0.25em] text-ivoire">
+    <a href="/" class="font-display text-2xl font-semibold tracking-[0.25em] text-marron-fonce">
       {site.nom}<span class="text-or">.</span>
     </a>
     <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
@@ -21,7 +21,7 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
         liens.map((lien) => (
           <a
             href={lien.href}
-            class={`text-sm tracking-wide transition hover:text-or-clair ${chemin === lien.href ? 'text-or-clair' : 'text-ivoire/80'}`}
+            class={`text-sm tracking-wide transition hover:text-or-texte ${chemin === lien.href ? 'text-or-texte underline decoration-or underline-offset-8' : 'text-texte'}`}
           >
             {lien.label}
           </a>
@@ -31,14 +31,14 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
         href={site.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sm tracking-wide text-ivoire/80 transition hover:text-or-clair"
+        class="text-sm tracking-wide text-texte transition hover:text-or-texte"
       >
         Instagram
       </a>
     </nav>
     <button
       id="bouton-menu"
-      class="flex h-10 w-10 items-center justify-center rounded-full border border-ivoire/20 text-ivoire md:hidden"
+      class="flex h-10 w-10 items-center justify-center rounded-full border border-ligne-forte text-marron-fonce transition hover:bg-creme md:hidden"
       aria-label="Ouvrir le menu"
       aria-expanded="false"
     >
@@ -47,19 +47,19 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
       </svg>
     </button>
   </div>
-  <nav id="menu-mobile" class="hidden border-t border-ivoire/10 px-5 py-4 md:hidden" aria-label="Menu mobile">
+  <nav id="menu-mobile" class="hidden border-t border-ligne bg-blanc px-5 py-4 md:hidden" aria-label="Menu mobile">
     <ul class="space-y-3">
       {
         liens.map((lien) => (
           <li>
-            <a href={lien.href} class="block py-1 font-display text-xl text-ivoire">
+            <a href={lien.href} class="block py-1 font-display text-xl text-marron-fonce hover:text-or-texte">
               {lien.label}
             </a>
           </li>
         ))
       }
       <li>
-        <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="block py-1 font-display text-xl text-or-clair">
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="block py-1 font-display text-xl text-or-texte hover:text-marron-fonce">
           Instagram
         </a>
       </li>

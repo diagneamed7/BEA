@@ -1,12 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-noir: #0d0b08;
-  --color-charbon: #171410;
-  --color-or: #c9a24b;
-  --color-or-clair: #e3c87e;
-  --color-ivoire: #f6f0e4;
-  --color-sable: #d8c9a8;
+  /* Direction claire « marron doré », définie par BÉA. */
+  --color-blanc: #FFFFFF;        /* en-tête, cartes, champs */
+  --color-creme: #F8F1E4;        /* doré clair : fond du site */
+  --color-sable: #EAD7B0;        /* doré sable : pied de page, bandes */
+  --color-or: #9A6B27;           /* or caramel du logo : détails, filets, losanges */
+  --color-or-clair: #D9B46A;     /* uniquement sur la photo d'ouverture */
+  --color-or-texte: #7C5418;     /* petits libellés dorés */
+  --color-marron: #6B4423;       /* certains titres */
+  --color-marron-fonce: #34210F; /* titres, texte principal, boutons */
+  --color-texte: #5A4632;        /* texte secondaire */
+  --color-ligne: #E3CFA6;        /* filets fins */
+  --color-ligne-forte: #C9AE7C;  /* bordures de champs, séparateurs */
   --font-display: "Fraunces", "Georgia", serif;
   --font-sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
 }
@@ -16,12 +22,26 @@ html {
 }
 
 body {
-  @apply bg-noir text-ivoire font-sans antialiased;
+  @apply bg-creme text-marron-fonce font-sans antialiased;
 }
 
 ::selection {
-  background: var(--color-or);
-  color: var(--color-noir);
+  background: var(--color-marron-fonce);
+  color: var(--color-blanc);
+}
+
+/* Repère clavier, visible sur tous les fonds clairs */
+:focus-visible {
+  outline: 2px solid var(--color-or);
+  outline-offset: 3px;
+}
+.sur-photo :focus-visible {
+  outline-color: var(--color-blanc);
+}
+
+/* Champs de formulaire (aucun pour l'instant : style prêt) */
+input, select, textarea {
+  @apply border border-ligne-forte bg-blanc text-marron-fonce;
 }
 
 /* Bandeau défilant de la page d'accueil */

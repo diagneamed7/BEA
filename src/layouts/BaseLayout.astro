@@ -51,7 +51,7 @@ const bandeau = parametres.bandeauPromo;
   <body>
     {
       bandeau.actif && bandeau.texte && (
-        <div class="bg-or text-center text-sm font-bold text-noir">
+        <div class="border-b border-ligne-forte bg-sable text-center text-sm font-bold text-marron-fonce">
           {bandeau.lien ? (
             <a href={bandeau.lien} class="block px-4 py-2 hover:underline">
               {bandeau.texte}
@@ -84,8 +84,8 @@ const bandeau = parametres.bandeauPromo;
         badge?.classList.toggle('hidden', !active);
         prixNormal?.classList.toggle('line-through', active);
         prixNormal?.classList.toggle('decoration-or', active);
-        prixNormal?.classList.toggle('text-ivoire/50', active);
-        prixNormal?.classList.toggle('text-ivoire', !active);
+        prixNormal?.classList.toggle('text-texte', active);
+        prixNormal?.classList.toggle('text-marron-fonce', !active);
       });
 
       // Apparition douce des éléments .reveal au scroll.

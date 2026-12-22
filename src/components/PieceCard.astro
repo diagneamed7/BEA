@@ -10,7 +10,7 @@ const { piece } = Astro.props;
 ---
 
 <article
-  class="group reveal overflow-hidden rounded-2xl border border-ivoire/10 bg-charbon"
+  class="group reveal overflow-hidden rounded-2xl border border-ligne bg-blanc hover:border-ligne-forte"
   data-categorie={piece.categorie}
 >
   <a href={`/piece/${piece.slug}`} class="block">
@@ -24,22 +24,22 @@ const { piece } = Astro.props;
       />
       <div class="absolute left-3 top-3 flex flex-col gap-2">
         {piece.nouveaute && (
-          <span class="rounded-full bg-ivoire px-3 py-1 text-xs font-bold uppercase tracking-wider text-noir">
+          <span class="rounded-full border border-ligne-forte bg-blanc px-3 py-1 text-xs font-bold uppercase tracking-wider text-marron-fonce">
             Nouveau
           </span>
         )}
         {piece.disponibilite === 'rupture' && (
-          <span class="rounded-full bg-noir/80 px-3 py-1 text-xs font-bold uppercase tracking-wider text-ivoire">
+          <span class="rounded-full bg-marron-fonce px-3 py-1 text-xs font-bold uppercase tracking-wider text-blanc">
             Rupture de stock
           </span>
         )}
       </div>
     </div>
     <div class="space-y-2 p-5">
-      <p class="text-xs uppercase tracking-[0.2em] text-or">{piece.ref} · {piece.categorie}</p>
-      <h3 class="font-display text-xl text-ivoire">{piece.nom}</h3>
+      <p class="text-xs uppercase tracking-[0.2em] text-or-texte">{piece.ref} · {piece.categorie}</p>
+      <h3 class="font-display text-xl text-marron-fonce">{piece.nom}</h3>
       <Prix piece={piece} />
-      <p class="text-sm text-sable/80">{LIBELLES_DISPONIBILITE[piece.disponibilite]}</p>
+      <p class="text-sm text-texte">{LIBELLES_DISPONIBILITE[piece.disponibilite]}</p>
     </div>
   </a>
 </article>
