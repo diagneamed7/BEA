@@ -31,6 +31,9 @@ export const site = {
   // Changer ici si BÉA affiche ses prix en euros par exemple : devise: '€'
   devise: 'FCFA',
 
+  // Logo officiel (Logo BEA Version 3). Jamais recoloré, étiré, ni surchargé d'effet.
+  logo: '/images/logo-bea.svg',
+
   // Photos principales attendues dans public/images/ (voir README).
   // Tant qu'elles ne sont pas copiées, un placeholder élégant s'affiche.
   imageHero: '/images/ouverture.jpg',
