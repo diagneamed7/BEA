@@ -16,7 +16,7 @@ const taille = grand ? 'text-2xl' : 'text-base';
 
 {
   piece.prix === null ? (
-    <p class={`${taille} font-medium text-texte`}>Prix sur demande</p>
+    <p class={`${taille} text-texte`}>Prix sur demande</p>
   ) : (
     <p
       class="flex flex-wrap items-baseline gap-x-3 gap-y-1"
@@ -37,7 +37,7 @@ const taille = grand ? 'text-2xl' : 'text-base';
           </span>
           <span
             data-badge-promo
-            class={`rounded-full bg-or px-2.5 py-0.5 text-xs font-bold text-blanc ${active ? '' : 'hidden'}`}
+            class={`text-sm text-or-texte ${active ? '' : 'hidden'}`}
           >
             -{pourcentage} %
           </span>

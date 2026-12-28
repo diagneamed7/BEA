@@ -1,32 +1,112 @@
 ---
-import WhatsAppButton from './WhatsAppButton.astro';
 import { site } from '../config/site';
 ---
 
-<section class="sur-photo relative flex min-h-[calc(100svh-71px)] items-end overflow-hidden">
-  <img
-    src={site.imageHero}
-    alt="Pièce BEA, Bamba Élégance Africaine"
-    class="absolute inset-0 h-full w-full object-cover object-top"
-    onerror={`this.onerror=null;this.src='${site.imageHeroFallback}'`}
-  />
-  <div class="absolute inset-0 bg-gradient-to-t from-marron-fonce via-marron-fonce/80 via-60% to-marron-fonce/20"></div>
-  <div class="relative mx-auto w-full max-w-6xl px-5 pb-20 pt-24">
-    <p class="text-xs font-bold uppercase tracking-[0.35em] text-blanc">{site.slogan}</p>
-    <h1 class="mt-5 max-w-3xl font-display text-5xl leading-[1.05] text-blanc md:text-7xl">
-      L'élégance africaine dans toute sa <em class="text-or-clair">splendeur</em>
-    </h1>
-    <p class="mt-6 max-w-xl text-base leading-relaxed text-blanc md:text-lg">
-      Des vêtements qui racontent une histoire, coupés, brodés et assemblés à la main, à vos mesures.
-    </p>
-    <div class="mt-9 flex flex-wrap gap-4">
-      <a
-        href="/collection"
-        class="inline-flex items-center justify-center rounded-full bg-creme px-6 py-3 text-sm font-semibold tracking-wide text-marron-fonce transition hover:bg-or-clair"
-      >
-        Voir la collection
-      </a>
-      <WhatsAppButton message="Bonjour BEA, je souhaite commander une pièce." variant="photo" />
+<!--
+  Ouverture en diptyque : la pièce portée à gauche, un détail du tissu à droite
+  (recadrage de la même photo, aucune image inventée). Les deux panneaux se
+  déploient depuis la couture centrale.
+-->
+<section class="diptyque" aria-label="BEA, Bamba Élégance Africaine">
+  <div class="diptyque-panneaux">
+    <div class="panneau panneau-gauche">
+      <img
+        src={site.imageHero}
+        alt="Pièce BEA portée"
+        class="h-full w-full object-cover object-top"
+        onerror={`this.onerror=null;this.src='${site.imageHeroFallback}'`}
+      />
+    </div>
+    <div class="panneau panneau-droit">
+      <img
+        src={site.imageHero}
+        alt="Détail du tissu de la même pièce"
+        class="detail h-full w-full object-cover"
+        onerror={`this.onerror=null;this.src='${site.imageHeroFallback}'`}
+      />
     </div>
   </div>
+
+  <div class="mx-auto max-w-6xl px-6 pt-20 text-center md:px-10 md:pt-28">
+    <img src={site.logo} alt="" width="64" height="41" class="diptyque-logo mx-auto h-auto w-16" />
+    <h1 class="mt-12 font-display text-3xl leading-[1.25] text-marron-fonce sm:text-4xl md:text-5xl">
+      <span class="ligne"><span>L'élégance africaine</span></span>
+      <span class="ligne"><span>dans toute sa splendeur</span></span>
+    </h1>
+    <a href="#pieces" class="diptyque-lien lien mt-12 inline-block font-ui text-sm text-marron-fonce">Voir les pièces</a>
+  </div>
 </section>
+
+<style>
+  .diptyque-panneaux {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    height: 72svh;
+    min-height: 420px;
+    max-height: 860px;
+  }
+  @media (min-width: 768px) {
+    .diptyque-panneaux {
+      height: 84svh;
+      gap: 10px;
+    }
+  }
+  .panneau {
+    overflow: hidden;
+    background: var(--color-sable);
+  }
+  /* Détail : recadrage serré sur l'étoffe de la manche. */
+  .detail {
+    transform: scale(1.8);
+    transform-origin: 70% 62%;
+  }
+  .ligne {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+  .ligne > span {
+    display: inline-block;
+  }
+
+  /* Le diptyque se déploie depuis la couture centrale (~1 s). */
+  :global(.js) .panneau-gauche {
+    animation: depuis-couture-g 1s var(--ease-sortie) 0.1s both;
+  }
+  :global(.js) .panneau-droit {
+    animation: depuis-couture-d 1s var(--ease-sortie) 0.1s both;
+  }
+  :global(.js) .diptyque-logo {
+    animation: entree 0.8s ease 0.6s both;
+  }
+  :global(.js) .ligne > span {
+    animation: ligne-monte 0.9s var(--ease-sortie) both;
+  }
+  :global(.js) .ligne:nth-child(1) > span { animation-delay: 0.75s; }
+  :global(.js) .ligne:nth-child(2) > span { animation-delay: 0.9s; }
+  :global(.js) .diptyque-lien {
+    animation: entree 0.7s ease 1.15s both;
+  }
+  @keyframes depuis-couture-g {
+    from { clip-path: inset(0 0 0 100%); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes depuis-couture-d {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes ligne-monte {
+    from { transform: translateY(105%); }
+    to { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .panneau-gauche,
+    :global(.js) .panneau-droit,
+    :global(.js) .diptyque-logo,
+    :global(.js) .ligne > span,
+    :global(.js) .diptyque-lien {
+      animation: none !important;
+    }
+  }
+</style>
