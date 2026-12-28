@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import { getParametresSite } from '../lib/pieces';
 import '../styles/global.css';
+import '../styles/animations.css';
 
 interface Props {
   title?: string;
@@ -29,6 +30,10 @@ const bandeau = parametres.bandeauPromo;
 <html lang="fr">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // Les états masqués des animations n'existent que sous .js : sans JavaScript, tout reste visible.
+      document.documentElement.classList.add('js');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
@@ -41,12 +46,8 @@ const bandeau = parametres.bandeauPromo;
     <meta property="og:image" content={urlImage} />
     {urlCanonique && <meta property="og:url" content={urlCanonique} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Manrope:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/cinzel-700-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     {
@@ -88,19 +89,50 @@ const bandeau = parametres.bandeauPromo;
         prixNormal?.classList.toggle('text-marron-fonce', !active);
       });
 
-      // Apparition douce des éléments .reveal au scroll.
-      const observateur = new IntersectionObserver(
-        (entrees) => {
-          entrees.forEach((entree) => {
-            if (entree.isIntersecting) {
-              entree.target.classList.add('visible');
-              observateur.unobserve(entree.target);
-            }
-          });
-        },
-        { threshold: 0.12 },
-      );
-      document.querySelectorAll('.reveal').forEach((el) => observateur.observe(el));
+      // Révélations au scroll (.reveal) et images en rideau (.rideau), une seule fois.
+      // Décalage de gauche à droite entre éléments voisins : 0 / 80 / 160 ms.
+      const animables = document.querySelectorAll<HTMLElement>('.reveal, .rideau');
+      const mouvementReduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (mouvementReduit || !('IntersectionObserver' in window)) {
+        animables.forEach((el) => el.classList.add('visible'));
+      } else {
+        animables.forEach((el) => {
+          if (el.style.getPropertyValue('--d')) return;
+          const freres = Array.from(el.parentElement?.children ?? []).filter((f) =>
+            f.matches('.reveal, .rideau'),
+          );
+          el.style.setProperty('--d', `${(Math.max(0, freres.indexOf(el)) % 3) * 80}ms`);
+        });
+        const observateur = new IntersectionObserver(
+          (entrees) => {
+            entrees.forEach((entree) => {
+              if (entree.isIntersecting) {
+                entree.target.classList.add('visible');
+                observateur.unobserve(entree.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -5% 0px' },
+        );
+        animables.forEach((el) => observateur.observe(el));
+      }
+
+      // Sortie de page en fondu court pour les liens internes (jamais bloquant).
+      if (!mouvementReduit) {
+        document.addEventListener('click', (evt) => {
+          const lien = (evt.target as HTMLElement).closest('a');
+          if (!lien || evt.defaultPrevented || evt.button !== 0) return;
+          if (evt.metaKey || evt.ctrlKey || evt.shiftKey || evt.altKey) return;
+          if (lien.target === '_blank' || lien.hasAttribute('download')) return;
+          const url = new URL(lien.href, location.href);
+          if (url.origin !== location.origin || url.hash || url.href === location.href) return;
+          evt.preventDefault();
+          document.documentElement.classList.add('sortie');
+          setTimeout(() => (location.href = url.href), 220);
+        });
+        // Retour arrière depuis le cache du navigateur : on réaffiche la page.
+        window.addEventListener('pageshow', () => document.documentElement.classList.remove('sortie'));
+      }
     </script>
   </body>
 </html>

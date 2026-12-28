@@ -21,7 +21,8 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
         liens.map((lien) => (
           <a
             href={lien.href}
-            class={`text-sm tracking-wide transition hover:text-or-texte ${chemin === lien.href ? 'text-or-texte underline decoration-or underline-offset-8' : 'text-texte'}`}
+            class={`lien font-ui text-sm tracking-wide transition hover:text-or-texte ${chemin === lien.href ? 'text-or-texte' : 'text-texte'}`}
+            aria-current={chemin === lien.href ? 'page' : undefined}
           >
             {lien.label}
           </a>
@@ -31,7 +32,7 @@ const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
         href={site.instagram}
         target="_blank"
         rel="noopener noreferrer"
-        class="text-sm tracking-wide text-texte transition hover:text-or-texte"
+        class="lien font-ui text-sm tracking-wide text-texte transition hover:text-or-texte"
       >
         Instagram
       </a>
