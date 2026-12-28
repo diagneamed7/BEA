@@ -1,45 +1,27 @@
 ---
-import Prix from './Prix.astro';
-import { LIBELLES_DISPONIBILITE } from '../lib/promo';
 import type { Piece } from '../lib/types';
 
 interface Props {
   piece: Piece;
+  /** Décalage de la révélation, en millisecondes (gauche à droite). */
+  delai?: number;
 }
-const { piece } = Astro.props;
+const { piece, delai = 0 } = Astro.props;
 ---
 
-<article
-  class="group reveal overflow-hidden rounded-2xl border border-ligne bg-blanc hover:border-ligne-forte"
-  data-categorie={piece.categorie}
->
+<article class="piece" data-categorie={piece.categorie}>
   <a href={`/piece/${piece.slug}`} class="block">
-    <div class="relative aspect-[3/4] overflow-hidden">
+    <div class="piece-photo rideau aspect-[3/4] bg-sable" style={`--d: ${delai}ms`}>
       <img
         src={piece.image}
         alt={piece.imageAlt}
         loading="lazy"
-        class="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+        class="h-full w-full object-cover"
         onerror={`this.onerror=null;this.src='${piece.imageFallback}'`}
       />
-      <div class="absolute left-3 top-3 flex flex-col gap-2">
-        {piece.nouveaute && (
-          <span class="rounded-full border border-ligne-forte bg-blanc px-3 py-1 text-xs font-bold uppercase tracking-wider text-marron-fonce">
-            Nouveau
-          </span>
-        )}
-        {piece.disponibilite === 'rupture' && (
-          <span class="rounded-full bg-marron-fonce px-3 py-1 text-xs font-bold uppercase tracking-wider text-blanc">
-            Rupture de stock
-          </span>
-        )}
-      </div>
     </div>
-    <div class="space-y-2 p-5">
-      <p class="text-xs uppercase tracking-[0.2em] text-or-texte">{piece.ref} · {piece.categorie}</p>
-      <h3 class="font-display text-xl text-marron-fonce">{piece.nom}</h3>
-      <Prix piece={piece} />
-      <p class="text-sm text-texte">{LIBELLES_DISPONIBILITE[piece.disponibilite]}</p>
-    </div>
+    <h3 class="reveal mt-5 font-display text-base text-marron-fonce md:text-lg" style={`--d: ${delai + 120}ms`}>
+      <span class="piece-nom">{piece.nom}</span>
+    </h3>
   </a>
 </article>

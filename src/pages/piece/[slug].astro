@@ -1,11 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Prix from '../../components/Prix.astro';
-import WhatsAppButton from '../../components/WhatsAppButton.astro';
-import PieceCard from '../../components/PieceCard.astro';
-import { messageCommande } from '../../config/site';
+import { lienWhatsApp, messageCommande } from '../../config/site';
 import { getPieces } from '../../lib/pieces';
-import { LIBELLES_DISPONIBILITE } from '../../lib/promo';
 import type { Piece } from '../../lib/types';
 
 export async function getStaticPaths() {
@@ -17,69 +14,35 @@ interface Props {
   piece: Piece;
 }
 const { piece } = Astro.props;
-const toutes = await getPieces();
-const similaires = toutes
-  .filter((p) => p.slug !== piece.slug && p.categorie === piece.categorie)
-  .slice(0, 3);
 const rupture = piece.disponibilite === 'rupture';
 ---
 
 <BaseLayout title={piece.nom} description={piece.description} image={piece.image}>
-  <section class="mx-auto max-w-6xl px-5 pb-20 pt-16">
-    <a href="/collection" class="text-sm font-semibold text-or-texte hover:underline">
-      ← Retour à la collection
-    </a>
-    <div class="mt-8 grid items-start gap-12 md:grid-cols-2">
-      <div class="relative overflow-hidden rounded-2xl border border-ligne">
+  <section class="mx-auto max-w-6xl px-6 pt-10 md:px-10 md:pt-16">
+    <a href="/collection" class="lien font-ui text-sm text-texte">Les pièces</a>
+    <div class="mt-10 grid items-end gap-12 md:grid-cols-[1.3fr_1fr] md:gap-20">
+      <div class="rideau aspect-[3/4] bg-sable">
         <img
           src={piece.image}
           alt={piece.imageAlt}
-          class="aspect-[3/4] w-full object-cover"
+          class="h-full w-full object-cover"
           onerror={`this.onerror=null;this.src='${piece.imageFallback}'`}
         />
-        {piece.nouveaute && (
-          <span class="absolute left-4 top-4 rounded-full border border-ligne-forte bg-blanc px-3 py-1 text-xs font-bold uppercase tracking-wider text-marron-fonce">
-            Nouveau
-          </span>
-        )}
       </div>
-      <div>
-        <p class="text-xs font-bold uppercase tracking-[0.3em] text-or-texte">
-          {piece.ref} · {piece.categorie}
-        </p>
-        <h1 class="mt-3 font-display text-5xl">{piece.nom}</h1>
-        <div class="mt-5">
-          <Prix piece={piece} grand />
-        </div>
-        <p class="mt-3 text-sm text-texte">
-          Disponibilité : {LIBELLES_DISPONIBILITE[piece.disponibilite]}
-        </p>
-        <p class="mt-6 leading-relaxed text-marron-fonce">{piece.description}</p>
-        <ul class="mt-6 space-y-2 text-sm text-texte">
-          <li><span class="text-or">✦</span> Confectionnée à vos mesures, à la main</li>
-          <li><span class="text-or">✦</span> Commande et conseils directement sur WhatsApp</li>
-          <li><span class="text-or">✦</span> Du Sénégal vers le monde</li>
-        </ul>
-        <div class="mt-9">
-          <WhatsAppButton
-            message={messageCommande(piece.nom, piece.ref)}
-            label={rupture ? 'Demander la disponibilité sur WhatsApp' : 'Commander sur WhatsApp'}
-          />
-        </div>
+      <div class="cascade pb-2">
+        <h1 class="font-display text-3xl leading-tight text-marron-fonce md:text-4xl">{piece.nom}</h1>
+        <p class="mt-4 font-ui text-sm text-texte">{piece.ref}</p>
+        <div class="mt-8"><Prix piece={piece} /></div>
+        {rupture && <p class="mt-2 text-sm text-texte">Rupture de stock</p>}
+        <a
+          href={lienWhatsApp(messageCommande(piece.nom, piece.ref))}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="lien mt-10 inline-block font-ui text-sm text-marron-fonce"
+        >
+          {rupture ? 'Demander la disponibilité sur WhatsApp' : 'Commander sur WhatsApp'}
+        </a>
       </div>
     </div>
-
-    {
-      similaires.length > 0 && (
-        <div class="mt-24">
-          <h2 class="font-display text-4xl">Dans la même catégorie</h2>
-          <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {similaires.map((p) => (
-              <PieceCard piece={p} />
-            ))}
-          </div>
-        </div>
-      )
-    }
   </section>
 </BaseLayout>

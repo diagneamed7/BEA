@@ -1,0 +1,20 @@
+---
+import PieceCard from './PieceCard.astro';
+import type { Piece } from '../lib/types';
+
+interface Props {
+  pieces: Piece[];
+}
+const { pieces } = Astro.props;
+---
+
+<!-- Grille aérée et asymétrique : sur mobile la 2e colonne descend, sur ordinateur la colonne du milieu. -->
+<div class="grid grid-cols-2 gap-x-5 gap-y-16 md:grid-cols-3 md:gap-x-12 md:gap-y-24">
+  {
+    pieces.map((piece, index) => (
+      <div class={`${index % 2 === 1 ? 'max-md:mt-16' : ''} ${index % 3 === 1 ? 'md:mt-28' : ''}`}>
+        <PieceCard piece={piece} delai={(index % 3) * 80} />
+      </div>
+    ))
+  }
+</div>

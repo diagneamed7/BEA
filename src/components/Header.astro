@@ -2,77 +2,26 @@
 import { site } from '../config/site';
 
 const liens = [
-  { href: '/', label: 'Accueil' },
-  { href: '/collection', label: 'Collection' },
+  { href: '/collection', label: 'Pièces' },
   { href: '/sur-mesure', label: 'Sur mesure' },
-  { href: '/la-maison', label: 'La Maison' },
 ];
-// Le build produit des adresses avec « / » final : on le retire pour comparer.
 const chemin = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header class="sticky top-0 z-40 border-b border-ligne bg-blanc">
-  <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-    <a href="/" class="block" aria-label={`${site.nomComplet}, accueil`}>
-      <img src={site.logo} alt="" width="72" height="46" class="h-auto w-[72px]" />
+<header class="bg-creme">
+  <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 md:px-10">
+    <a href="/" class="block p-2 -m-2" aria-label={`${site.nomComplet}, accueil`}>
+      <img src={site.logo} alt="" width="56" height="36" class="h-auto w-14" />
     </a>
-    <nav class="hidden items-center gap-8 md:flex" aria-label="Navigation principale">
+    <nav class="flex items-center gap-6 font-ui text-sm text-marron-fonce md:gap-10" aria-label="Navigation principale">
       {
         liens.map((lien) => (
-          <a
-            href={lien.href}
-            class={`text-sm tracking-wide transition hover:text-or-texte ${chemin === lien.href ? 'text-or-texte underline decoration-or underline-offset-8' : 'text-texte'}`}
-          >
+          <a href={lien.href} class="lien" aria-current={chemin === lien.href ? 'page' : undefined}>
             {lien.label}
           </a>
         ))
       }
-      <a
-        href={site.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-sm tracking-wide text-texte transition hover:text-or-texte"
-      >
-        Instagram
-      </a>
+      <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="lien">Instagram</a>
     </nav>
-    <button
-      id="bouton-menu"
-      class="flex h-10 w-10 items-center justify-center rounded-full border border-ligne-forte text-marron-fonce transition hover:bg-creme md:hidden"
-      aria-label="Ouvrir le menu"
-      aria-expanded="false"
-    >
-      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
-      </svg>
-    </button>
   </div>
-  <nav id="menu-mobile" class="hidden border-t border-ligne bg-blanc px-5 py-4 md:hidden" aria-label="Menu mobile">
-    <ul class="space-y-3">
-      {
-        liens.map((lien) => (
-          <li>
-            <a href={lien.href} class="block py-1 font-display text-xl text-marron-fonce hover:text-or-texte">
-              {lien.label}
-            </a>
-          </li>
-        ))
-      }
-      <li>
-        <a href={site.instagram} target="_blank" rel="noopener noreferrer" class="block py-1 font-display text-xl text-or-texte hover:text-marron-fonce">
-          Instagram
-        </a>
-      </li>
-    </ul>
-  </nav>
 </header>
-
-<script>
-  const bouton = document.getElementById('bouton-menu');
-  const menu = document.getElementById('menu-mobile');
-  bouton?.addEventListener('click', () => {
-    const ouvert = menu?.classList.toggle('hidden') === false;
-    bouton.setAttribute('aria-expanded', String(ouvert));
-    bouton.setAttribute('aria-label', ouvert ? 'Fermer le menu' : 'Ouvrir le menu');
-  });
-</script>
